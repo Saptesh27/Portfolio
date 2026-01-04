@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saptesh Dhakare | Full-Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fira Code', monospace;
+            background-color: #0c0a09;
+            color: #e0e7ff;
+            overflow-x: hidden;
+        }
+        
+        /* Hacker Loader */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0c0a09;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease-out;
+        }
+        
+        #loader.hide-loader {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-content {
+            color: #16a34a;
+            font-size: 1.25rem;
+            white-space: pre-wrap;
+            animation: terminal-blink 1s step-end infinite;
+        }
+
+        @keyframes terminal-blink {
+            50% { border-color: transparent; }
+        }
+        
+        /* General styles */
+        .section {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card {
+            background-color: #1c1917;
+            border: 1px solid #292524;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn {
+            background-image: linear-gradient(to right, #4c1d95, #7c3aed);
+            transition: transform 0.2s ease;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .grid-item-skills {
+            background-color: #262626;
+            border: 1px solid #4d4d4d;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .grid-item-skills:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), 0 0 15px #6b21a8;
+        }
+
+        #main-content {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease-in;
+        }
+        
+        #main-content.show-content {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="loader">
+        <div class="loader-content"></div>
+    </div>
+
+    <div id="main-content">
+        <header class="text-center py-16 px-4">
+            <h1 class="text-5xl md:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-violet-500 to-purple-400">
+                Saptesh Dhakare
+            </h1>
+            <p class="text-xl md:text-3xl text-gray-400 mt-4">
+                Full-Stack Developer | Engineering Smarter Solutions with AI & Cloud.
+            </p>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <section id="about" class="section">
+                <h2 class="text-4xl font-semibold text-center mb-12">About Me</h2>
+                <div class="bg-gray-800 rounded-xl shadow-2xl p-8 lg:p-12 leading-relaxed">
+                    <p class="text-lg md:text-xl text-gray-300">
+                        As a <span class="text-purple-400 font-semibold">Full-Stack Developer</span> at **Zestorm Technologies**, I build scalable, efficient, and user-focused applications using Angular, .NET Core APIs, and SQL. My expertise extends to <span class="text-purple-400 font-semibold">Cloud Architecture and Automation</span>, having developed serverless microservices on AWS and complex workflows using n8n. I'm actively integrating <span class="text-purple-400 font-semibold">AI into web development</span> to create impactful digital products that solve real-world problems.
+                    </p>
+                </div>
+            </section>
+
+            <section id="experience" class="section">
+                <h2 class="text-4xl font-semibold text-center mb-12">Experience</h2>
+                <div class="card p-8 rounded-xl shadow-lg border border-purple-800/50">
+                    <h3 class="text-2xl md:text-3xl font-bold text-purple-300">Full Stack Developer</h3>
+                    <p class="text-lg text-gray-400 mb-2">Zestorm Technologies Pvt. Ltd., Pune | Aug 2024 - Present</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-400 text-lg">
+                        <li>Developed and maintained web applications using **Angular** for front-end and **.NET Core API** with **SQL** for back-end.</li>
+                        <li>Implemented **RESTful APIs** to handle CRUD operations, ensuring efficient data retrieval and manipulation.</li>
+                        <li>Designed and managed **SQL databases**, utilizing **LINQ** and **C#** for data querying.</li>
+                        <li>Built reusable serverless components on **AWS Lambda**, including HTML-to-PDF converters and automated media processors.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="projects" class="section">
+                <h2 class="text-4xl font-semibold text-center mb-12">Projects</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card p-6 rounded-xl shadow-lg border border-purple-800/50">
+                        <h3 class="text-2xl font-semibold text-gray-100 mb-2">Digital Education Ecosystem</h3>
+                        <p class="text-gray-400 mb-4 text-base">Contributed to a non-profit mission making education relevant for Class 1-10th, featuring 8,000+ lesson plans across multiple state boards.</p>
+                        <p class="text-sm font-medium text-gray-500">
+                            <span class="text-purple-400 font-semibold">Focus:</span> Educational Tech, Resource Accessibility
+                        </p>
+                    </div>
+
+                    <div class="card p-6 rounded-xl shadow-lg border border-purple-800/50">
+                        <h3 class="text-2xl font-semibold text-gray-100 mb-2">Industry-Aligned LMS Platform</h3>
+                        <p class="text-gray-400 mb-4 text-base">Worked on a leading distance learning system utilized by working professionals for PGDM/PGDBA programs via a robust cloud LMS.</p>
+                        <p class="text-sm font-medium text-gray-500">
+                            <span class="text-purple-400 font-semibold">Focus:</span> Ed-Tech, LMS, Interactive Learning
+                        </p>
+                    </div>
+
+                    <div class="card p-6 rounded-xl shadow-lg border border-purple-800/50">
+                        <h3 class="text-2xl font-semibold text-gray-100 mb-2">Omni-Channel Automation Flow</h3>
+                        <p class="text-gray-400 mb-4 text-base">Architected a multi-service automation flow using **n8n** and **Telegram bots** for Google service triggers and broadcasts.</p>
+                        <p class="text-sm font-medium text-gray-500">
+                            <span class="text-purple-400 font-semibold">Technologies:</span> n8n, Telegram API, Google Triggers
+                        </p>
+                    </div>
+
+                    <div class="card p-6 rounded-xl shadow-lg border border-purple-800/50">
+                        <h3 class="text-2xl font-semibold text-gray-100 mb-2">Serverless Microservices (AWS)</h3>
+                        <p class="text-gray-400 mb-4 text-base">Created common AWS Lambda components for multiple projects, including HTML-to-PDF conversion and video thumbnail generation.</p>
+                        <p class="text-sm font-medium text-gray-500">
+                            <span class="text-purple-400 font-semibold">Technologies:</span> AWS Lambda, Serverless, Python/Node.js
+                        </p>
+                    </div>
+
+                    <div class="card p-6 rounded-xl shadow-lg border border-purple-800/50">
+                        <h3 class="text-2xl font-semibold text-gray-100 mb-2">Inspection & Reporting Software</h3>
+                        <p class="text-gray-400 mb-4 text-base">Web-based inspection system focusing on responsive UI, API integration, and real-time data monitoring.</p>
+                        <p class="text-sm font-medium text-gray-500">
+                            <span class="text-purple-400 font-semibold">Technologies:</span> Angular, .NET Core API, SQL
+                        </p>
+                    </div>
+                    <div class="card p-6 rounded-xl shadow-lg border border-purple-800/50">
+                        <h3 class="text-2xl font-semibold text-gray-100 mb-2">Hotel Booking Software</h3>
+                        <p class="text-gray-400 mb-4 text-base">Backend services for a booking platform, creating API endpoints for reservation management and performance metrics.</p>
+                        <p class="text-sm font-medium text-gray-500">
+                            <span class="text-purple-400 font-semibold">Technologies:</span> .NET Core API, SQL
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills-education" class="section grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-4xl font-semibold mb-8">Technical Skills</h2>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="grid-item-skills px-6 py-3 rounded-full text-white font-medium text-lg">Angular</div>
+                        <div class="grid-item-skills px-6 py-3 rounded-full text-white font-medium text-lg">.NET Core</div>
+                        <div class="grid-item-skills px-6 py-3 rounded-full text-white font-medium text-lg">C#</div>
+                        <div class="grid-item-skills px-6 py-3 rounded-full text-white font-medium text-lg">SQL</div>
+                        <div class="grid-item-skills px-6 py-3 rounded-full text-white font-medium text-lg">AWS Lambda</div>
+                        <div class="grid-item-skills px-6 py-3 rounded-full text-white font-medium text-lg">n8n (Automation)</div>
+                        <div class="grid-item-skills px-6 py-3 rounded-full text-white font-medium text-lg">Web API</div>
+                        <div class="grid-item-skills px-6 py-3 rounded-full text-white font-medium text-lg">Typescript</div>
+                        <div class="grid-item-skills px-6 py-3 rounded-full text-white font-medium text-lg">Serverless Architecture</div>
+                        <div class="grid-item-skills px-6 py-3 rounded-full text-white font-medium text-lg">LINQ</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h2 class="text-4xl font-semibold mb-8">Education</h2>
+                    <ul class="space-y-6">
+                        <li>
+                            <h3 class="text-2xl font-semibold text-purple-400">Masters In Computer Application (MCA)</h3>
+                            <p class="text-gray-400 text-sm">S.P.P.U Pune University | 2021-2024</p>
+                        </li>
+                        <li>
+                            <h3 class="text-2xl font-semibold text-purple-400">Bachelor In Computer Application (BCA)</h3>
+                            <p class="text-gray-400 text-sm">K.B.C North Maharashtra University | 2021 | CGPA: 9.89</p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="courses-awards" class="section grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-4xl font-semibold mb-8">Certifications</h2>
+                    <ul class="list-disc list-inside space-y-3 text-lg text-gray-400">
+                        <li>AI With Python Training from FUEL Institute Pune</li>
+                        <li>Python with AI Essential Training from Guvi</li>
+                        <li>LinkedIn Learning (30+ Courses)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="text-4xl font-semibold mb-8">Awards</h2>
+                    <ul class="list-disc list-inside space-y-3 text-lg text-gray-400">
+                        <li>1st Rank in hackathon HACKFEST 3.0 in Third Year</li>
+                        <li>Winner of Talent Hunt competition in First Year</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center py-8 text-gray-500 text-sm">
+            &copy; 2025 Saptesh Dhakare. All Rights Reserved.
+        </footer>
+    </div>
+
+    <script>
+        const loader = document.getElementById('loader');
+        const loaderContent = document.querySelector('.loader-content');
+        const mainContent = document.getElementById('main-content');
+
+        const loaderText = [
+            'Initializing Saptesh Dhakare Portfolio...',
+            'Authenticating credentials...',
+            'Access granted. Welcome, user.',
+            'Loading data modules...',
+            'Syncing Automation & Cloud components...',
+            'Generating UI components...',
+            'Rendering complete. Launching interface...',
+        ];
+
+        let i = 0;
+        let charIndex = 0;
+        const typingSpeed = 40;
+        const lineDelay = 600;
+
+        function typeLine() {
+            if (i < loaderText.length) {
+                if (charIndex < loaderText[i].length) {
+                    loaderContent.textContent += loaderText[i].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeLine, typingSpeed);
+                } else {
+                    loaderContent.textContent += '\n';
+                    i++;
+                    charIndex = 0;
+                    setTimeout(typeLine, lineDelay);
+                }
+            } else {
+                setTimeout(() => {
+                    loader.classList.add('hide-loader');
+                    mainContent.classList.add('show-content');
+                    initializeSectionAnimations();
+                }, 1000);
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 2000);
+            }
+        }
+
+        function initializeSectionAnimations() {
+            const sections = document.querySelectorAll('.section');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.2
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        window.onload = function() {
+            typeLine();
+        };
+    </script>
+</body>
+</html>
